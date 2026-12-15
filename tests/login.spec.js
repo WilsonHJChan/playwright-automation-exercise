@@ -10,10 +10,12 @@ test("User can login", async ({ page }) => {
     await loginPage.goToLogin();
 
     await loginPage.login(
-        "123123@gmail.com",
-        "123123"
+        process.env.TEST_EMAIL,
+        process.env.TEST_PASSWORD
     );
 
-    await expect(page.getByText("Logged in as John Wong")).toBeVisible();
+    await expect(
+        page.getByText("Logged in as")
+    ).toBeVisible();
 
 });
