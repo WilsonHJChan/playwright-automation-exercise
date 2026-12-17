@@ -23,7 +23,8 @@ export class ProductsPage {
 
     async viewCart() {
         await this.page
-            .getByText("View Cart")
+            .locator(".modal-content")
+            .getByRole("link", { name: "View Cart" })
             .click();
     }
 
