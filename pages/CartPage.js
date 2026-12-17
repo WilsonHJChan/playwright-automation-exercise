@@ -4,9 +4,20 @@ export class CartPage {
         this.page = page;
     }
 
-    getSleevelessDress() {
+    getProduct(productName) {
         return this.page
-            .getByRole("link", { name: "Sleeveless Dress" });
+            .getByRole("link", { name: productName });
     }
+
+    removeProduct() {
+        return this.page
+            .locator(".cart_quantity_delete")
+            .first()
+            .click();
+    }
+    
+    getEmptyCartMessage() {
+        return this.page.getByText("Cart is empty!");
+}
 
 }

@@ -10,11 +10,11 @@ export class ProductsPage {
             .click();
     }
 
-    async addSleevelessDressToCart() {
+    async addProductToCart(productName) {
 
         const product = this.page
             .locator(".product-image-wrapper")
-            .filter({ hasText: "Sleeveless Dress" });
+            .filter({ hasText: productName });
 
         await product
             .locator(".productinfo .add-to-cart")
